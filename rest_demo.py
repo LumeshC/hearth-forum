@@ -1,4 +1,4 @@
-"""Multi-client REST API demo (Project 4.2 + Bonus).
+"""Multi-client REST API demo, including signed posts.
 
 Runs either against a live REST server (--url http://127.0.0.1:8080) or
 starts a local REST server automatically.
@@ -44,7 +44,7 @@ def run_core_demo(base_url):
     print("  subreddits:", [(s["name"], s["members"]) for s in subs])
 
     _section("3. Post, repost, and hierarchical comments")
-    p1 = alice.post("gators", "DOSP Project 4.2", "REST API is live and talking to the engine.")
+    p1 = alice.post("gators", "REST API is live", "REST API is live and talking to the engine.")
     p2 = bob.post("python", "Standard library HTTP", "ThreadingHTTPServer works cleanly for demos.")
     rp = bob.repost("python", p1["id"])
     print("  posted #{0}, #{1}, repost #{2} (of #{3})".format(p1["id"], p2["id"], rp["id"], rp["repost_of"]))
@@ -141,13 +141,13 @@ def run_bonus_demo(base_url):
     ))
     assert checked["signature_valid"] is False
 
-    print("\nBonus digital signature demo completed successfully.", flush=True)
+    print("\nDigital signature demo completed successfully.", flush=True)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Multi-client REST API demo")
     parser.add_argument("--url", default="", help="Base URL of an already running rest_server.py")
-    parser.add_argument("--bonus", action="store_true", help="Run the Bonus digital signature demo")
+    parser.add_argument("--bonus", action="store_true", help="Run the digital signature demo")
     args = parser.parse_args(argv)
 
     server = None

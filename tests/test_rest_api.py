@@ -1,4 +1,4 @@
-"""Integration tests for the REST API server and client (Project 4.2)."""
+"""Integration tests for the REST API server and client."""
 
 import os
 import sys

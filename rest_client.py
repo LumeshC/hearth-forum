@@ -1,4 +1,4 @@
-"""REST API client for the Reddit engine (Project 4.2 + Bonus).
+"""REST API client for the Hearth forum engine.
 
 Uses Python's standard urllib.request. Supports every REST endpoint plus
 ECDSA P-256 post signing and automatic signature verification on download.
@@ -62,7 +62,7 @@ class RedditRestClient:
                 ), flush=True)
             raise RestClientError(exc.code, err)
 
-    # -- Bonus: digital signatures ----------------------------------------
+    # -- digital signatures ------------------------------------------------
 
     def generate_keys(self):
         from crypto_sig import generate_keypair

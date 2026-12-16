@@ -1,8 +1,8 @@
 # Hearth — a Reddit-like forum engine
 
-A from-scratch discussion platform: in-memory engine, multi-process simulator, REST API, browser client, and optional post signatures.
+A from-scratch discussion platform: in-memory engine, multi-process load generator, REST API, browser client, and optional post signatures.
 
-This started as a distributed operating systems project and is kept here as a portfolio piece. The interesting parts are the process split, the comment tree, karma invariants, Zipf load generation, and measuring service time separately from queueing delay.
+The design splits clients from the engine, keeps a hierarchical comment tree, tracks karma with checksum-style invariants, generates Zipf traffic, and measures service time separately from queueing delay.
 
 **Live demo locally:** `python3 rest_server.py --demo` then open [http://127.0.0.1:8080](http://127.0.0.1:8080)  
 Demo logins: `alice` / `bob` / `carol`, password `demo`.
@@ -17,9 +17,9 @@ Demo videos: [REST API walkthrough](https://youtu.be/QOYl9DuWlLU) · [signed pos
 - Personalized feed (`new` / `top` / `hot`) and search
 - Direct messages and threaded replies
 - Online/offline presence: posts fan out only to members who are connected
-- Multi-process simulator that models thousands of users with Zipf community sizes
+- Multi-process load generator that models thousands of users with Zipf community sizes
 - Browser UI on top of the same REST API
-- Bonus: ECDSA P-256 signatures on posts, public-key lookup, verify-on-read
+- ECDSA P-256 signatures on posts, public-key lookup, and verify-on-read
 
 ## Architecture
 
@@ -33,7 +33,7 @@ Simulator   ──┘                                      ▲
                                       simulator.py × N  (sharded users)
 ```
 
-Part I keeps clients and the engine in **separate processes**. The engine is single-threaded, so karma updates and the comment tree do not need locks. Under a saturated simulator, most of the latency a client sees is queueing, not the dictionary updates — the report measures those two times separately.
+Clients and the engine run in **separate processes**. The engine is single-threaded, so karma updates and the comment tree do not need locks. Under a saturated load generator, most of the latency a client sees is queueing, not the dictionary updates. Those two times are measured separately.
 
 Karma is kept consistent with two invariants:
 
@@ -63,7 +63,7 @@ Other entry points:
 python run.py demo                  # scripted engine scenario
 python rest_demo.py                 # multi-client REST demo with live logs
 python rest_demo.py --bonus         # signature + tamper check
-python run.py perf --users 1000     # one simulator run
+python run.py perf --users 1000     # one load-generator run
 python run.py scale                 # 250 → 4000 users
 ```
 
@@ -83,11 +83,11 @@ Auth is `Authorization: Bearer <token>`. A few routes:
 | GET | `/api/v1/search?q=` | Search posts and communities |
 | GET | `/api/v1/users/{name}/public_key` | Fetch a public key |
 
-The server prints one log line per request, which is what the demo videos show.
+The server prints one log line per request.
 
-## Simulator
+## Load generator
 
-`run.py` starts one engine process and several simulator processes. Each simulator owns a shard of accounts, joins communities from a Zipf plan, and cycles users through exponential online/offline periods. Large communities get more posts and more reposts. Results land in `results/` and include throughput, end-to-end latency, engine service time, fan-out, and the karma check.
+`run.py` starts one engine process and several client processes. Each client process owns a shard of accounts, joins communities from a Zipf plan, and cycles users through exponential online/offline periods. Large communities get more posts and more reposts. Results land in `results/` and include throughput, end-to-end latency, engine service time, fan-out, and the karma check.
 
 On a laptop this saturates around several thousand ops/s; adding users past that mostly increases wait time. That is the expected bottleneck of a single engine thread plus JSON framing.
 
@@ -105,7 +105,7 @@ On a laptop this saturates around several thousand ops/s; adding users past that
 
 ## Resume blurb
 
-Built a Reddit-style forum with a separate engine process, a Zipf multi-client simulator, a REST API, and a browser UI. Measured throughput and latency from 250 to 4,000 simulated users, and added ECDSA signatures so clients can verify posts on download.
+Built a Reddit-style forum with a separate engine process, a Zipf multi-client load generator, a REST API, and a browser UI. Measured throughput and latency from 250 to 4,000 simulated users, and added ECDSA signatures so clients can verify posts on download.
 
 ## Author
 

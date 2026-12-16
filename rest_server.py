@@ -1,4 +1,4 @@
-"""REST API server for the Reddit engine (Project 4.2).
+"""REST API server for the Hearth forum engine.
 
 Uses Python's standard ThreadingHTTPServer so there are no extra framework
 dependencies. Can talk to an existing TCP engine process (--engine-port)
@@ -457,7 +457,7 @@ def make_rest_server(host="127.0.0.1", port=8080, engine_host="127.0.0.1", engin
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Reddit REST API server (Project 4.2)")
+    parser = argparse.ArgumentParser(description="Hearth REST API server")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8080)
     parser.add_argument("--engine-host", default="127.0.0.1")

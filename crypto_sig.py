@@ -1,4 +1,4 @@
-"""Public-key digital signatures for Reddit posts (Bonus).
+"""Public-key digital signatures for forum posts.
 
 Uses ECDSA over P-256 (SECP256R1) with SHA-256 via the standard
 `cryptography` library. Also accepts RSA-2048+ public keys on verification.

@@ -1,4 +1,4 @@
-"""Tests for the Bonus public-key digital signature scheme on posts."""
+"""Tests for public-key digital signatures on posts."""
 
 import os
 import sys

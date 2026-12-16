@@ -14,8 +14,12 @@ DEMO mp4/
 .idea/
 .vscode/
 
-# Course write-ups stay local; the GitHub README is the public face
+# Local write-ups and submission archives
 REPORT*.pdf
 REPORT*.md
 report*.html
+report_gen.py
+report_4_2.py
+package.sh
+package_4_2.sh
 project4/
