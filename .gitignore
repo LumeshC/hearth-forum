@@ -1,0 +1,21 @@
+# Bytecode and local env
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+
+# Generated run artifacts
+results/
+*.zip
+*.mov
+DEMO mp4/
+
+# Local editor / OS
+.idea/
+.vscode/
+
+# Course write-ups stay local; the GitHub README is the public face
+REPORT*.pdf
+REPORT*.md
+report*.html
+project4/

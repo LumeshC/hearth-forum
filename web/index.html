@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hearth — distributed forum</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Hearth</a>
+    <form id="search-form" class="search">
+      <input id="search" name="q" placeholder="Search posts and communities" autocomplete="off">
+    </form>
+    <div id="who" class="who"></div>
+  </header>
+
+  <section id="auth" class="auth card">
+    <h1>Sign in to the forum</h1>
+    <p class="muted">Demo accounts: <code>alice</code>, <code>bob</code>, <code>carol</code> — password <code>demo</code>.</p>
+    <form id="login-form">
+      <label>Username <input id="username" required minlength="3" maxlength="20"></label>
+      <label>Password <input id="password" type="password" required></label>
+      <div class="row">
+        <button type="submit">Log in</button>
+        <button type="button" id="register-btn" class="ghost">Create account</button>
+      </div>
+      <p id="auth-error" class="error"></p>
+    </form>
+  </section>
+
+  <main id="app" class="layout hidden">
+    <aside class="card side">
+      <h2>Communities</h2>
+      <form id="create-sub" class="stack">
+        <input id="new-sub" placeholder="new community name" maxlength="30">
+        <button type="submit">Create</button>
+      </form>
+      <ul id="subs"></ul>
+    </aside>
+
+    <section class="feed-col">
+      <div class="toolbar">
+        <div id="feed-title">Home feed</div>
+        <div class="sorts">
+          <button data-sort="new" class="chip on">New</button>
+          <button data-sort="top" class="chip">Top</button>
+          <button data-sort="hot" class="chip">Hot</button>
+        </div>
+      </div>
+      <form id="post-form" class="card stack">
+        <input id="post-title" placeholder="Title" maxlength="300" required>
+        <textarea id="post-body" placeholder="Write a text post" maxlength="5000" required></textarea>
+        <button type="submit">Post</button>
+      </form>
+      <div id="posts"></div>
+    </section>
+
+    <aside class="card side">
+      <h2>Messages</h2>
+      <form id="dm-form" class="stack">
+        <input id="dm-to" placeholder="username">
+        <textarea id="dm-body" placeholder="Direct message"></textarea>
+        <button type="submit">Send</button>
+      </form>
+      <div id="inbox"></div>
+    </aside>
+  </main>
+
+  <div id="thread" class="drawer hidden">
+    <button id="close-thread" class="ghost">Close</button>
+    <article id="thread-post"></article>
+    <form id="comment-form" class="stack">
+      <textarea id="comment-body" placeholder="Add a comment" required></textarea>
+      <button type="submit">Comment</button>
+    </form>
+    <div id="comments"></div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

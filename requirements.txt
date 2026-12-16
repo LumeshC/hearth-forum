@@ -1,0 +1,3 @@
+# Core engine + REST API: Python 3.9+ standard library only.
+# Bonus (public-key post digital signatures):
+cryptography>=41.0.0

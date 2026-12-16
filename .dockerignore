@@ -1,0 +1,10 @@
+.venv
+.git
+__pycache__
+results
+*.zip
+*.mov
+DEMO mp4
+.DS_Store
+REPORT*.pdf
+report*.html
